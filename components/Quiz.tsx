@@ -21,6 +21,14 @@ const Quiz: React.FC = () => {
 
   const question = quiz[currentQuestionIndex];
 
+  if (!question) {
+    return (
+      <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-lg border border-slate-200 p-8 text-center mt-10">
+        <p className="text-slate-500">No quiz questions available.</p>
+      </div>
+    );
+  }
+
   const handleOptionSelect = (index: number) => {
     if (showExplanation) return; // Prevent changing after revealing
     setSelectedOption(index);

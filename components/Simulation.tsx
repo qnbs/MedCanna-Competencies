@@ -79,7 +79,10 @@ const Simulation: React.FC = () => {
     const interactionsIdentified = activeCase.interactions.every(i => checkedInteractions.includes(i.medication));
 
     if (isProductCorrect && isRouteCorrect && isDoseSafe) {
-      return { status: 'success', text: activeCase.feedback.success, issues: interactionsIdentified ? [] : [language === 'de' ? 'Hinweis: Stellen Sie sicher, dass alle Interaktionen dokumentiert sind.' : 'Note: Ensure you have documented all drug interactions in the chart.'] };
+      if (!interactionsIdentified && activeCase.interactions.length > 0) {
+        return { status: 'warning' as const, text: activeCase.feedback.success, issues: [language === 'de' ? 'Warnung: Nicht alle Arzneimittelwechselwirkungen wurden identifiziert. Bitte dokumentieren Sie alle Interaktionen.' : 'Warning: Not all drug interactions were identified. Please document all interactions in the chart.'] };
+      }
+      return { status: 'success', text: activeCase.feedback.success, issues: [] };
     } else {
         let issues = [];
         if (!isProductCorrect) issues.push(language === 'de' ? `Produkttyp-Fehler: ${selectedProduct}` : `Product Type Mismatch: ${selectedProduct}`);

@@ -1,0 +1,50 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Fixed
+- Language selection now persists across page reloads via `localStorage` (LanguageContext)
+- Translation lookup (`t()`) no longer crashes on undefined nested paths — safe null-check added
+- Help page feature guides and FAQ fully internationalized (EN/DE) via `t()` translation system
+- Quiz component guards against empty quiz data to prevent runtime crash
+- Gemini prompt-injection mitigation: user messages wrapped in `<user_message>` delimiters with system-level safety instruction
+- Simulation `evaluateTreatment()` now returns `'warning'` status when drug interactions are not identified, instead of contradictory `'success'` with warning issues
+- Settings API key input now validates minimum length before saving, with user feedback for invalid keys
+
+### Changed
+- `LanguageContext` now syncs across browser tabs via `StorageEvent` listener
+- Settings `keySaveStatus` type extended to include `'invalid'` state with amber UI feedback
+
+## [1.0.0] - 2025-01-01
+
+### Added
+- **Curriculum Explorer**: Interactive viewer for all 6 JAMA 2025 consensus competency domains with 26 subcompetencies, search, learning objectives, key takeaways, evidence levels, clinical pearls, and citations
+- **Clinical Dosing Simulator**: 4 evidence-based patient cases (EN/DE) with EHR-style interface, CYP450 interaction checks, treatment planning (product/route/dose/terpene), outcome graphs, and follow-up branching
+- **Plant Pharmacology Guide**: 8 compounds (THC, CBD, CBG, Myrcene, Limonene, Pinene, Cannaflavin A, Quercetin) with full PK/PD profiles, therapeutic effects, entourage roles, and boiling point visualization
+- **AI Competency Tutor**: Gemini-powered chat grounded in full competency curriculum with citation requirements, refusal logic, and bilingual support
+- **Quiz Mode**: 19+ MCQs per language with domain mapping, detailed explanations, progress tracking, and score summary
+- **References Component**: Searchable reference list with domain/tag filtering
+- **Dashboard**: Radar chart overview of competency framework with navigation to all tools
+- **Full EN/DE Bilingual Support**: Context-based language switching with `LanguageProvider` and `t()` translation system
+- **Secure API Key Management**: Runtime-only key entry, XOR-obfuscated IndexedDB storage, no build-time secrets
+- **PWA Support**: Service worker (network-first), manifest, offline fallback, installable
+- **GitHub Pages Deployment**: Automated CI/CD via GitHub Actions (typecheck → build → deploy)
+- **SPA Routing**: State-driven navigation via `ViewState` union type, 404.html fallback for GitHub Pages
+- **Responsive Mobile-First Design**: Sticky mobile nav, master-detail toggles, Tailwind CSS
+- **Accessibility**: Skip-to-content link, ARIA labels, semantic HTML, keyboard support
+- **Settings Panel**: Language toggle, API key management, data clearance
+- **Help & Guide**: Navigation guide and FAQ (bilingual)
+
+### Technical
+- React 19 + TypeScript (strict mode) + Vite 6
+- Code-splitting: react / recharts / application chunks
+- No external state management — local `useState`/`useEffect` pattern
+- Citation-ready type system (`types.ts`) with evidence levels, clinical pearls, drug interactions
+
+[Unreleased]: https://github.com/qnbs/MedCanna-Competencies/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/qnbs/MedCanna-Competencies/releases/tag/v1.0.0

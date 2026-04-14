@@ -94,7 +94,25 @@ export const UI_TRANSLATIONS = {
       title: "Help & Guide",
       howToUse: "How to use this application",
       navGuide: "Navigation Guide",
-      faq: "Frequently Asked Questions"
+      faq: "Frequently Asked Questions",
+      guides: {
+        dashboardTitle: "Dashboard",
+        dashboardDesc: "Start here for an overview of your progress and the competency framework.",
+        curriculumTitle: "Curriculum",
+        curriculumDesc: "Detailed breakdown of all 6 competency domains. Use the search bar to find specific topics.",
+        simulatorTitle: "Simulator",
+        simulatorDesc: "Apply knowledge in virtual patient cases. Make clinical decisions and see outcomes.",
+        pharmacologyTitle: "Pharmacology",
+        pharmacologyDesc: "Reference guide for cannabinoids and terpenes. Click on compounds to see boiling points and effects.",
+        tutorTitle: "AI Tutor",
+        tutorDesc: "Ask questions naturally. The AI is grounded specifically in the 2025 Consensus Statement.",
+        quizTitle: "Quiz",
+        quizDesc: "Test your retention of the material with interactive multiple-choice questions."
+      },
+      faqDataOfficial: "Is this data official?",
+      faqDataOfficialAnswer: "Yes, the content is directly adapted from the 2025 JAMA Network Open consensus statement by Zolotov et al.",
+      faqAiHallucinate: "Does the AI make up answers?",
+      faqAiHallucinateAnswer: "The AI is strictly instructed to only answer based on the provided competency curriculum. However, as with all LLMs, hallucinations are possible. Always verify with the source text."
     }
   },
   de: {
@@ -191,7 +209,25 @@ export const UI_TRANSLATIONS = {
       title: "Hilfe & Anleitung",
       howToUse: "Verwendung dieser Anwendung",
       navGuide: "Navigationshilfe",
-      faq: "Häufig gestellte Fragen"
+      faq: "Häufig gestellte Fragen",
+      guides: {
+        dashboardTitle: "Übersicht",
+        dashboardDesc: "Starten Sie hier für einen Überblick über Ihren Fortschritt und den Kompetenzrahmen.",
+        curriculumTitle: "Lehrplan",
+        curriculumDesc: "Detaillierte Aufschlüsselung aller 6 Kompetenzbereiche. Verwenden Sie die Suchleiste, um bestimmte Themen zu finden.",
+        simulatorTitle: "Simulator",
+        simulatorDesc: "Wenden Sie Wissen in virtuellen Patientenfällen an. Treffen Sie klinische Entscheidungen und sehen Sie die Ergebnisse.",
+        pharmacologyTitle: "Pharmakologie",
+        pharmacologyDesc: "Nachschlagewerk für Cannabinoide und Terpene. Klicken Sie auf Verbindungen, um Siedepunkte und Wirkungen zu sehen.",
+        tutorTitle: "KI-Tutor",
+        tutorDesc: "Stellen Sie Fragen in natürlicher Sprache. Die KI basiert auf dem 2025 Konsensus-Statement.",
+        quizTitle: "Quiz",
+        quizDesc: "Testen Sie Ihr Wissen mit interaktiven Multiple-Choice-Fragen."
+      },
+      faqDataOfficial: "Sind diese Daten offiziell?",
+      faqDataOfficialAnswer: "Ja, der Inhalt ist direkt aus dem JAMA Network Open Konsensus-Statement 2025 von Zolotov et al. adaptiert.",
+      faqAiHallucinate: "Erfindet die KI Antworten?",
+      faqAiHallucinateAnswer: "Die KI ist strikt angewiesen, nur basierend auf dem bereitgestellten Kompetenz-Lehrplan zu antworten. Wie bei allen LLMs sind Halluzinationen jedoch möglich. Überprüfen Sie immer den Quelltext."
     }
   }
 };

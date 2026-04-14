@@ -12,7 +12,7 @@ const Settings: React.FC = () => {
   const [apiKeyInput, setApiKeyInput] = useState('');
   const [hasStoredKey, setHasStoredKey] = useState(false);
   const [showKey, setShowKey] = useState(false);
-  const [keySaveStatus, setKeySaveStatus] = useState<'idle' | 'saved' | 'deleted'>('idle');
+  const [keySaveStatus, setKeySaveStatus] = useState<'idle' | 'saved' | 'deleted' | 'invalid'>('idle');
 
   useEffect(() => {
     loadApiKey().then(key => {
@@ -21,8 +21,14 @@ const Settings: React.FC = () => {
   }, []);
 
   const handleSaveKey = async () => {
-    if (!apiKeyInput.trim()) return;
-    await saveApiKey(apiKeyInput.trim());
+    const trimmedKey = apiKeyInput.trim();
+    if (!trimmedKey) return;
+    if (trimmedKey.length < 20) {
+      setKeySaveStatus('invalid');
+      setTimeout(() => setKeySaveStatus('idle'), 3000);
+      return;
+    }
+    await saveApiKey(trimmedKey);
     setHasStoredKey(true);
     setApiKeyInput('');
     setShowKey(false);
@@ -139,6 +145,11 @@ const Settings: React.FC = () => {
                 {keySaveStatus === 'deleted' && (
                   <div className="mt-2 text-sm text-red-600 flex items-center gap-1 animate-fade-in">
                     <Check size={14} /> {language === 'de' ? 'Schlüssel gelöscht.' : 'Key deleted.'}
+                  </div>
+                )}
+                {keySaveStatus === 'invalid' && (
+                  <div className="mt-2 text-sm text-amber-600 flex items-center gap-1 animate-fade-in">
+                    <AlertTriangle size={14} /> {language === 'de' ? 'Ungültiger Schlüssel. Bitte geben Sie einen gültigen API-Schlüssel ein.' : 'Invalid key. Please enter a valid API key.'}
                   </div>
                 )}
 

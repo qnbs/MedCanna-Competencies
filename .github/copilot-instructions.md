@@ -80,3 +80,44 @@ Begin every session with: *"Understood – applying academic perfection instruct
 - All content grounded in: Zolotov Y et al. JAMA Netw Open. 2025;8(10):e2535049.
 - Maintain EN/DE bilingual parity with precise medical terminology.
 - Include disclaimers: educational only, not medical advice, check local laws.
+
+---
+
+## Versioning & Changelog
+- Maintain `CHANGELOG.md` in [Keep a Changelog](https://keepachangelog.com) format.
+- Use [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH).
+- Every PR/commit that changes user-facing behavior must update the `[Unreleased]` section.
+- Group entries under: Added, Changed, Deprecated, Removed, Fixed, Security.
+
+## Language Persistence
+- Language preference is stored in `localStorage` under key `medcanna-language`.
+- `LanguageContext` reads from `localStorage` on init and writes on every change.
+- Cross-tab sync via `StorageEvent` listener.
+- All UI strings must go through `t('dot.path.key')` — never hardcode strings in components.
+
+## Known Technical Debt (April 2026 Audit)
+
+### Priority 1 — Next Iteration
+| Item | Impact | Notes |
+|------|--------|-------|
+| No test framework | High | Add Vitest + React Testing Library. Priority: unit tests for `geminiService.ts`, `LanguageContext`, `evaluateTreatment()` logic. |
+| No linting | Medium | Add ESLint (flat config) + `eslint-plugin-react-hooks`. Add to CI pipeline. |
+| No formatting | Medium | Add Prettier. Configure `.prettierrc` and add `format:check` to CI. |
+
+### Priority 2 — Medium-Term
+| Item | Impact | Notes |
+|------|--------|-------|
+| Gemini full-context prompt size | Performance/Cost | Full curriculum JSON stringified into every request. Consider RAG or selective context injection. |
+| XOR obfuscation for API keys | Low-Security | `apiKeyStore.ts` uses XOR with static key — not cryptographic. Acceptable for client-side educational app. Consider `SubtleCrypto` if threat model changes. |
+| No `.editorconfig` | Low | Add for cross-IDE consistency (indent, charset, trailing whitespace). |
+| No `.devcontainer/` | Low | Project works in GitHub Codespaces as-is. Add for explicit Node LTS + extensions config if team grows. |
+| Recharts re-renders | Low | `Dashboard.tsx` radar chart not memoized. Use `React.memo()` if performance degrades. |
+| Quiz/simulation progress not persisted | Low | No `localStorage` for quiz progress — resets on refresh. Consider adding for UX. |
+
+### Priority 3 — Long-Term / Nice-to-Have
+| Item | Notes |
+|------|-------|
+| Full WCAG 2.2 AA audit | Missing `aria-expanded` on some toggles, keyboard nav for filters. |
+| Component-level code splitting | `React.lazy()` for heavy components (Simulation, PlantGuide). |
+| Search debouncing | CurriculumViewer search re-filters on every keystroke. |
+| Service worker versioning | `sw.js` cache version `medcanna-v1` needs bump strategy. |
