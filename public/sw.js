@@ -80,12 +80,14 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() =>
         caches.open(CACHE_VERSION).then(async (cache) => {
-          const cached = await cache.match(request);
-          if (cached) return cached;
+          // Navigations always resolve to the freshest shell (stored under SHELL),
+          // never to a stale precached entry for the bare BASE URL.
           if (isNavigation) {
             const shell = await cache.match(SHELL);
             if (shell) return shell;
           }
+          const cached = await cache.match(request);
+          if (cached) return cached;
           return Response.error();
         })
       )

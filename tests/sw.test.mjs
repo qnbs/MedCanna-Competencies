@@ -160,6 +160,19 @@ test('offline navigation falls back to cached app shell only', async () => {
   assert.equal(await nav.res.text(), '<html>shell</html>');
 });
 
+test('offline navigation to BASE returns the newest shell, not the stale precache', async () => {
+  const caches = makeCacheStorage();
+  let body = 'old-shell';
+  let up = true;
+  const sw = boot({ caches, fetchImpl: async () => (up ? new Response(body) : offline()) });
+  await sw.lifecycle('install'); // precaches BASE with a placeholder body
+  body = 'new-shell';
+  await sw.fetchEvent(BASE, { mode: 'navigate' });
+  up = false;
+  const nav = await sw.fetchEvent(BASE, { mode: 'navigate' });
+  assert.equal(await nav.res.text(), 'new-shell');
+});
+
 test('never reads foreign caches (even for same URL)', async () => {
   const caches = makeCacheStorage({ 'other-app-v1': [BASE + 'assets/app.js'] });
   const sw = boot({ caches, fetchImpl: offline });
