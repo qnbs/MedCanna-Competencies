@@ -1,56 +1,93 @@
 /**
  * MedCanna Competencies – Service Worker
  *
- * Strategy: Network-first with offline fallback cache.
- * Caches the app shell on install so the app loads offline.
- * Updates automatically on new deployments via CACHE_VERSION bump.
+ * Strategy: network-first with an offline fallback from our own cache.
+ *
+ * Isolation rules (the GitHub Pages origin is shared with other projects):
+ *  - Only caches whose name starts with CACHE_PREFIX are ever deleted.
+ *  - Only same-origin GET requests below BASE are handled; everything else
+ *    (other apps, cross-origin APIs such as the Gemini API) passes through
+ *    untouched and is never cached.
+ *  - Lookups use our own cache only (never caches.match across all caches).
+ *  - The HTML app shell is a fallback for navigations only; missing JS/CSS/
+ *    other assets fail instead of receiving HTML.
  */
 
-const CACHE_VERSION = 'medcanna-v1';
+const CACHE_PREFIX = 'medcanna-';
+const CACHE_VERSION = 'medcanna-v2';
 const BASE = '/MedCanna-Competencies/';
+const SHELL = BASE + 'index.html';
 
-const PRECACHE_URLS = [
-  BASE,
-  BASE + 'index.html',
-  BASE + 'favicon.svg',
-  BASE + 'manifest.json',
-];
+const PRECACHE_URLS = [BASE, SHELL, BASE + 'favicon.svg', BASE + 'manifest.json'];
 
-// Install: pre-cache app shell
+const isOwnCacheName = (name) => name.startsWith(CACHE_PREFIX);
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches
+      .open(CACHE_VERSION)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-// Activate: clean old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => isOwnCacheName(key) && key !== CACHE_VERSION)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Fetch: network-first, fallback to cache
+function isHandled(request) {
+  if (request.method !== 'GET') return false;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return false;
+  if (!url.pathname.startsWith(BASE)) return false;
+  if (url.pathname === BASE + 'sw.js') return false;
+  return true;
+}
+
+function isCacheable(response) {
+  if (!response || !response.ok || response.type !== 'basic') return false;
+  const cc = response.headers.get('Cache-Control') || '';
+  return !/no-store|private/i.test(cc);
+}
+
 self.addEventListener('fetch', (event) => {
-  // Skip non-GET and cross-origin requests
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
+  if (!isHandled(request)) return;
+
+  const isNavigation = request.mode === 'navigate';
 
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then((response) => {
-        // Clone and cache successful responses
-        if (response.ok) {
+        if (isCacheable(response)) {
           const clone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(event.request, clone));
+          // Navigations are stored under the app shell key; assets under their URL.
+          const key = isNavigation ? SHELL : request;
+          event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.put(key, clone)));
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match(BASE + 'index.html')))
+      .catch(() =>
+        caches.open(CACHE_VERSION).then(async (cache) => {
+          const cached = await cache.match(request);
+          if (cached) return cached;
+          if (isNavigation) {
+            const shell = await cache.match(SHELL);
+            if (shell) return shell;
+          }
+          return Response.error();
+        })
+      )
   );
 });
