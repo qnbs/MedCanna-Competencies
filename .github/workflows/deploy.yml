@@ -51,6 +51,10 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      # 4b. Service worker regression tests
+      - name: Test
+        run: npm test
+
       # 5. Build the Vite project
       - name: Build
         run: npm run build

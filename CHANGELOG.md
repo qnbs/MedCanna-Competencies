@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Security
+- Service worker no longer deletes foreign CacheStorage caches on the shared GitHub Pages origin (only obsolete `medcanna-*` caches), handles only same-origin GET requests below `/MedCanna-Competencies/`, never serves HTML for missing assets, skips non-OK/`no-store` responses. Cache bumped to `medcanna-v2`. Regression tests in `tests/sw.test.mjs` (`npm test`).
 - Refreshed the npm lockfile within existing semver ranges: protobufjs 7.6.6, ws 8.23.4, brace-expansion, minimatch, vite 6.4.6, postcss 8.5.35, @babel/core 7.29.21 and others. `npm audit` reports 0 vulnerabilities. Browser bundle does not include protobufjs or ws.
 
 ### Fixed
