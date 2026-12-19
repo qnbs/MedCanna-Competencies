@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Refreshed the npm lockfile within existing semver ranges: protobufjs 7.6.6, ws 8.23.4, brace-expansion, minimatch, vite 6.4.6, postcss 8.5.35, @babel/core 7.29.21 and others. `npm audit` reports 0 vulnerabilities. Browser bundle does not include protobufjs or ws.
+
 ### Fixed
 - Language selection now persists across page reloads via `localStorage` (LanguageContext)
 - Translation lookup (`t()`) no longer crashes on undefined nested paths — safe null-check added
