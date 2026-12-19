@@ -73,7 +73,10 @@ self.addEventListener('fetch', (event) => {
         if (isCacheable(response)) {
           const clone = response.clone();
           // Navigations are stored under the app shell key; assets under their URL.
-          const key = isNavigation ? SHELL : request;
+          // Only HTML navigations may replace the app shell; other documents
+          // (e.g. manifest.json opened directly) are stored under their own URL.
+          const isHtml = /text\/html/i.test(response.headers.get('Content-Type') || '');
+          const key = isNavigation && isHtml ? SHELL : request;
           event.waitUntil(caches.open(CACHE_VERSION).then((cache) => cache.put(key, clone)));
         }
         return response;

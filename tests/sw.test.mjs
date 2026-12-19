@@ -7,6 +7,7 @@ import vm from 'node:vm';
 
 const SW_SOURCE = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
 const ORIGIN = 'https://qnbs.github.io';
+const HTML = { headers: { 'Content-Type': 'text/html' } };
 const BASE = ORIGIN + '/MedCanna-Competencies/';
 
 function makeCacheStorage(initial = {}) {
@@ -152,7 +153,7 @@ test('offline: cached asset served; missing asset fails instead of HTML fallback
 test('offline navigation falls back to cached app shell only', async () => {
   const caches = makeCacheStorage();
   let up = true;
-  const sw = boot({ caches, fetchImpl: async () => (up ? new Response('<html>shell</html>') : offline()) });
+  const sw = boot({ caches, fetchImpl: async () => (up ? new Response('<html>shell</html>', HTML) : offline()) });
   await sw.lifecycle('install');
   await sw.fetchEvent(BASE, { mode: 'navigate' });
   up = false;
@@ -164,13 +165,30 @@ test('offline navigation to BASE returns the newest shell, not the stale precach
   const caches = makeCacheStorage();
   let body = 'old-shell';
   let up = true;
-  const sw = boot({ caches, fetchImpl: async () => (up ? new Response(body) : offline()) });
+  const sw = boot({ caches, fetchImpl: async () => (up ? new Response(body, HTML) : offline()) });
   await sw.lifecycle('install'); // precaches BASE with a placeholder body
   body = 'new-shell';
   await sw.fetchEvent(BASE, { mode: 'navigate' });
   up = false;
   const nav = await sw.fetchEvent(BASE, { mode: 'navigate' });
   assert.equal(await nav.res.text(), 'new-shell');
+});
+
+test('a non-HTML navigation (manifest.json) never replaces the app shell', async () => {
+  const caches = makeCacheStorage();
+  let json = false;
+  let up = true;
+  const sw = boot({
+    caches,
+    fetchImpl: async () =>
+      up ? (json ? new Response('{}', { headers: { 'Content-Type': 'application/json' } }) : new Response('<html>shell</html>', HTML)) : offline(),
+  });
+  await sw.fetchEvent(BASE, { mode: 'navigate' });
+  json = true;
+  await sw.fetchEvent(BASE + 'manifest.json', { mode: 'navigate' });
+  up = false;
+  const nav = await sw.fetchEvent(BASE + 'deep', { mode: 'navigate' });
+  assert.equal(await nav.res.text(), '<html>shell</html>');
 });
 
 test('never reads foreign caches (even for same URL)', async () => {
