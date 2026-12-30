@@ -36,16 +36,16 @@ Der **MedCanna Kompetenzleitfaden** ist eine interaktive Webanwendung, die mediz
 
 ### Prerequisites
 
-- Node.js (LTS recommended)
-- npm
+- Node.js (>=22; `.nvmrc` pins `26.15.1`)
+- pnpm (`12.x`)
 
 ### Installation
 
 ```bash
 git clone https://github.com/qnbs/MedCanna-Competencies.git
 cd MedCanna-Competencies
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
@@ -53,8 +53,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Production Build
 
 ```bash
-npm run build
-npm run preview
+pnpm run build
+pnpm run preview
 ```
 
 ---

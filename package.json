@@ -3,8 +3,10 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.0.0",
+    "pnpm": ">=12.0.0"
   },
   "scripts": {
     "dev": "vite",
@@ -16,9 +18,9 @@
     "format:check": "prettier --check .",
     "test:sw": "node --test tests/sw.test.mjs",
     "test:unit": "vitest run",
-    "test": "npm run test:sw && npm run test:unit",
+    "test": "pnpm run test:sw && pnpm run test:unit",
     "test:e2e": "playwright test",
-    "predeploy": "npm run build"
+    "predeploy": "pnpm run build"
   },
   "dependencies": {
     "@google/genai": "^1.52.0",
@@ -33,7 +35,7 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
@@ -45,7 +47,7 @@
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.79.0",
+    "typescript-eslint": "^8.75.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }

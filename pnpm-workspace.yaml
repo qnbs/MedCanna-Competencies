@@ -1,0 +1,26 @@
+# pnpm configuration (pnpm 12). Single source of truth for install policy.
+# Not a multi-package workspace: no `packages:` list.
+
+# Supply chain: never resolve versions younger than 72 hours (minutes), and
+# fail instead of silently falling back to an older/younger version.
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+
+# Refuse git/tarball URL dependencies in transitive packages.
+blockExoticSubdeps: true
+
+# Fail if a package's trust evidence (provenance/trusted publisher) regresses.
+trustPolicy: no-downgrade
+
+# Peers must resolve cleanly; no blanket exceptions.
+strictPeerDependencies: true
+
+# Lifecycle scripts are denied by default. Every package that ships an install
+# script is listed explicitly and reviewed:
+#  - @google/genai: preinstall is a no-op echo.
+#  - protobufjs: postinstall runs a CLI-deps helper not needed at runtime (Node-only SDK path).
+#  - fsevents: macOS-only optional native build, irrelevant on CI/Linux.
+allowBuilds:
+  '@google/genai': false
+  protobufjs: false
+  fsevents: false
