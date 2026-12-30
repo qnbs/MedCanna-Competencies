@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { getCurriculumData } from '../data/curriculumData';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ChevronDown, ChevronRight, Book, Search, X, ArrowLeft, Menu, Target, Lightbulb, FlaskConical, BookOpen, BadgeCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, Book, Search, X, ArrowLeft, Target, Lightbulb, FlaskConical, BookOpen, BadgeCheck } from 'lucide-react';
 import { CompetencyDomain } from '../types';
 
 interface CurriculumViewerProps {
@@ -74,8 +74,9 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
 
   // Auto-expand if searching
   useEffect(() => {
-    if (searchTerm.trim() && filteredCompetencies.length > 0) {
-        setActiveDomainId(filteredCompetencies[0].id);
+    const firstDomain = filteredCompetencies[0];
+    if (searchTerm.trim() && firstDomain) {
+        setActiveDomainId(firstDomain.id);
         const newExpanded: Record<string, boolean> = {};
         filteredCompetencies.forEach(d => {
             d.points.forEach(p => {
@@ -221,29 +222,43 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
                     const hasSubPoints = point.subPoints && point.subPoints.length > 0;
                     const isExpanded = expandedPoints[uniqueId];
 
-                    return (
-                        <div key={uniqueId} className="bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
-                        <div 
-                            className={`p-4 flex items-start gap-3 select-none ${hasSubPoints ? 'cursor-pointer active:bg-slate-50' : ''}`}
-                            onClick={() => hasSubPoints && togglePoint(uniqueId)}
-                        >
-                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm border border-emerald-100 mt-0.5">
+                    const pointContent = (
+                        <>
+                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm border border-emerald-100 mt-0.5">
                             {point.letter}
-                            </div>
-                            <div className="flex-1">
-                            <p className="text-slate-800 leading-relaxed font-medium text-sm md:text-base">{point.text}</p>
+                            </span>
+                            <span className="flex-1 block">
+                            <span className="block text-slate-800 leading-relaxed font-medium text-sm md:text-base">{point.text}</span>
                             {point.evidenceLevel && (
                               <span className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
                                 <BadgeCheck className="w-3 h-3" /> {point.evidenceLevel}
                               </span>
                             )}
-                            </div>
+                            </span>
                             {hasSubPoints && (
-                            <div className="text-slate-400 mt-1">
+                            <span className="text-slate-400 mt-1">
                                 {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
-                            </div>
+                            </span>
                             )}
-                        </div>
+                        </>
+                    );
+
+                    return (
+                        <div key={uniqueId} className="bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+                        {hasSubPoints ? (
+                          <button
+                            type="button"
+                            aria-expanded={!!isExpanded}
+                            className="w-full text-left p-4 flex items-start gap-3 select-none cursor-pointer active:bg-slate-50"
+                            onClick={() => togglePoint(uniqueId)}
+                          >
+                            {pointContent}
+                          </button>
+                        ) : (
+                          <div className="p-4 flex items-start gap-3 select-none">
+                            {pointContent}
+                          </div>
+                        )}
                         
                         {/* Subpoints Accordion */}
                         {hasSubPoints && isExpanded && (

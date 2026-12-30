@@ -7,11 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `AGENTS.md` as the single source of truth for contributor and agent rules (`.github/copilot-instructions.md` now points to it)
+- Pull-request CI workflow (`.github/workflows/ci.yml`), weekly security audit workflow (`.github/workflows/audit.yml`), and Dependabot configuration (`.github/dependabot.yml`)
+- ESLint (TypeScript, React Hooks, `jsx-a11y`), Prettier configuration, Vitest + React Testing Library, and Playwright E2E smoke tests
+- `.nvmrc` (`26.15.1`) and `engines.node` (`>=22.0.0`) in `package.json`
+
 ### Security
+- Updated `es-toolkit` to resolve GHSA-mc5p-3gj7-h877 (`npm audit --audit-level=high` reports 0 vulnerabilities)
+- Pinned all GitHub Actions in workflows by full commit SHA with least-privilege job permissions, and gated Pages deployment behind full CI verification
 - Service worker no longer deletes foreign CacheStorage caches on the shared GitHub Pages origin (only obsolete `medcanna-*` caches), handles only same-origin GET requests below `/MedCanna-Competencies/`, never serves HTML for missing assets, skips non-OK/`no-store` responses. Cache bumped to `medcanna-v2`. Regression tests in `tests/sw.test.mjs` (`npm test`).
 - Refreshed the npm lockfile within existing semver ranges: protobufjs 7.6.6, ws 8.23.4, brace-expansion, minimatch, vite 6.4.6, postcss 8.5.35, @babel/core 7.29.21 and others. `npm audit` reports 0 vulnerabilities. Browser bundle does not include protobufjs or ws.
 
 ### Fixed
+- Added missing `nav.references` translation key in EN and DE
+- Enabled `noUncheckedIndexedAccess` in `tsconfig.json` and guarded indexed array accesses
+- Made expandable competency point headers accessible `<button type="button">` elements with `aria-expanded`
+- Made `npm test` compatible with Node 22, 24, and 26 by targeting `tests/sw.test.mjs` explicitly alongside Vitest
 - Language selection now persists across page reloads via `localStorage` (LanguageContext)
 - Translation lookup (`t()`) no longer crashes on undefined nested paths — safe null-check added
 - Help page feature guides and FAQ fully internationalized (EN/DE) via `t()` translation system

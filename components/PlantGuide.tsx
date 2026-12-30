@@ -17,8 +17,9 @@ const PlantGuide: React.FC = () => {
   useEffect(() => {
     // Select the first one available in the new language set on mount/switch
     // But don't force open mobile detail
-    if (plantCompounds.length > 0 && !selectedCompoundId) {
-       setSelectedCompoundId(plantCompounds[0].id);
+    const firstCompound = plantCompounds[0];
+    if (firstCompound && !selectedCompoundId) {
+       setSelectedCompoundId(firstCompound.id);
     }
   }, [plantCompounds, selectedCompoundId]);
 
@@ -37,8 +38,8 @@ const PlantGuide: React.FC = () => {
   const getTempPercentage = (tempStr?: string) => {
     if (!tempStr) return 0;
     const match = tempStr.match(/(\d+)°C/);
-    if (match) {
-        const val = parseInt(match[1]);
+    if (match?.[1]) {
+        const val = parseInt(match[1], 10);
         return Math.min((val / 220) * 100, 100);
     }
     return 0;

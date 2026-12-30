@@ -16,6 +16,7 @@
 
     /* Strict Type-Checking */
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "forceConsistentCasingInFileNames": true,
 
     /* Module Resolution */

@@ -11,7 +11,8 @@ export const UI_TRANSLATIONS = {
       quiz: "Quiz",
       about: "About",
       settings: "Settings",
-      help: "Help"
+      help: "Help",
+      references: "References"
     },
     dashboard: {
       title: "Competency Framework Overview",
@@ -126,7 +127,8 @@ export const UI_TRANSLATIONS = {
       quiz: "Quiz",
       about: "Über uns",
       settings: "Einstellungen",
-      help: "Hilfe"
+      help: "Hilfe",
+      references: "Referenzen"
     },
     dashboard: {
       title: "Kompetenzrahmen-Übersicht",

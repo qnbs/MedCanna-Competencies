@@ -15,9 +15,13 @@ const Settings: React.FC = () => {
   const [keySaveStatus, setKeySaveStatus] = useState<'idle' | 'saved' | 'deleted' | 'invalid'>('idle');
 
   useEffect(() => {
-    loadApiKey().then(key => {
-      setHasStoredKey(!!key);
-    });
+    loadApiKey()
+      .then((key) => {
+        setHasStoredKey(!!key);
+      })
+      .catch(() => {
+        setHasStoredKey(false);
+      });
   }, []);
 
   const handleSaveKey = async () => {
