@@ -224,21 +224,21 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
 
                     const pointContent = (
                         <>
-                            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm border border-emerald-100 mt-0.5">
+                            <span className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm border border-emerald-100 mt-0.5">
                             {point.letter}
-                            </div>
-                            <div className="flex-1">
-                            <p className="text-slate-800 leading-relaxed font-medium text-sm md:text-base">{point.text}</p>
+                            </span>
+                            <span className="flex-1 block">
+                            <span className="block text-slate-800 leading-relaxed font-medium text-sm md:text-base">{point.text}</span>
                             {point.evidenceLevel && (
                               <span className="inline-flex items-center gap-1 mt-2 px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-medium rounded-full">
                                 <BadgeCheck className="w-3 h-3" /> {point.evidenceLevel}
                               </span>
                             )}
-                            </div>
+                            </span>
                             {hasSubPoints && (
-                            <div className="text-slate-400 mt-1">
+                            <span className="text-slate-400 mt-1">
                                 {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
-                            </div>
+                            </span>
                             )}
                         </>
                     );
