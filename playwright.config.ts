@@ -29,8 +29,8 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env.CI
-      ? 'pnpm run preview -- --host 127.0.0.1 --port 4173 --strictPort'
-      : 'pnpm run build && pnpm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+      ? 'pnpm run preview --host 127.0.0.1 --port 4173 --strictPort'
+      : 'pnpm run build && pnpm run preview --host 127.0.0.1 --port 4173 --strictPort',
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

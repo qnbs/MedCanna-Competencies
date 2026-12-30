@@ -29,7 +29,7 @@ MedCanna Competencies Guide is an interactive bilingual (EN/DE) educational web 
 ## Commands
 
 ```bash
-pnpm install --frozen-lockfile  # clean install
+pnpm install --frozen-lockfile  # reproducible lockfile install
 pnpm run dev                    # local Vite dev server (port 3000)
 pnpm run lint                   # ESLint (TypeScript, React Hooks, jsx-a11y)
 pnpm run format:check           # Prettier formatting check
