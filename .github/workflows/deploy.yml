@@ -1,13 +1,3 @@
-# Deploy MedCanna-Competencies to GitHub Pages
-#
-# Uses the official GitHub Pages Actions (2026 best-practice versions).
-# Triggers on push to main or manual dispatch.
-# Builds with Vite, uploads dist/, and deploys.
-#
-# Action versions (pinned to latest majors as of 2026):
-#   checkout@v5, setup-node@v6, configure-pages@v5,
-#   upload-pages-artifact@v4, deploy-pages@v4
-
 name: Deploy to GitHub Pages
 
 on:
@@ -15,10 +5,7 @@ on:
     branches: ['main']
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 # Only one deployment at a time; do NOT cancel in-progress deploys
 concurrency:
@@ -26,50 +13,64 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  verify-and-build:
+    name: Verify & Build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security audit (high+)
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Unit & service worker tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser E2E tests
+        run: npm run test:e2e
+
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: './dist'
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: verify-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # 1. Checkout repository
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      # 2. Setup Node.js LTS with npm cache
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '26.15.1'
-          cache: 'npm'
-
-      # 3. Install dependencies (clean install for CI)
-      - name: Install dependencies
-        run: npm ci
-
-      # 4. Type-check before building
-      - name: Type-check
-        run: npm run typecheck
-
-      # 4b. Service worker regression tests
-      - name: Test
-        run: npm test
-
-      # 5. Build the Vite project
-      - name: Build
-        run: npm run build
-
-      # 6. Configure GitHub Pages
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      # 7. Upload build output as Pages artifact
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: './dist'
-
-      # 8. Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

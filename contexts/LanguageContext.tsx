@@ -45,17 +45,17 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const t = (path: string): string => {
     const keys = path.split('.');
-    let current: any = UI_TRANSLATIONS[language];
+    let current: unknown = UI_TRANSLATIONS[language];
     
     for (const key of keys) {
-      if (current == null || typeof current !== 'object' || current[key] === undefined) {
+      if (current == null || typeof current !== 'object' || !(key in current)) {
         console.warn(`Translation missing for key: ${path} in language: ${language}`);
         return path;
       }
-      current = current[key];
+      current = (current as Record<string, unknown>)[key];
     }
     
-    return current;
+    return typeof current === 'string' ? current : path;
   };
 
   return (

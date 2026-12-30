@@ -15,7 +15,7 @@ import { ViewState } from './types';
 
 // Wrapper component to use the context hooks
 const AppContent: React.FC = () => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [currentView, setCurrentView] = useState<ViewState>('dashboard');
   const [selectedDomain, setSelectedDomain] = useState<number | undefined>(undefined);
   const [showReferences, setShowReferences] = useState(false);
@@ -163,7 +163,6 @@ const AppContent: React.FC = () => {
               label={t('nav.tutor')}
               active={currentView === 'tutor'} 
               onClick={() => setCurrentView('tutor')} 
-              compactMobile
             />
         </div>
         
@@ -182,7 +181,7 @@ const AppContent: React.FC = () => {
             />
             <NavItem 
                 icon={<Library size={24} />} 
-                label={language === 'de' ? 'Referenzen' : 'References'}
+                label={t('nav.references')}
                 active={false} 
                 onClick={() => setShowReferences(true)} 
             />
@@ -214,10 +213,9 @@ interface NavItemProps {
   label: string;
   active: boolean;
   onClick: () => void;
-  compactMobile?: boolean;
 }
 
-const NavItem: React.FC<NavItemProps> = ({ icon, label, active, onClick, compactMobile }) => {
+const NavItem: React.FC<NavItemProps> = ({ icon, label, active, onClick }) => {
   return (
     <button
       onClick={onClick}

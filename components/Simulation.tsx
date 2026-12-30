@@ -59,7 +59,10 @@ const Simulation: React.FC = () => {
     setStep('feedback-initial');
     if (activeCase) {
         // Set initial post-treatment scores based on correctness for the graph preview
-        setCurrentSymptomScore(activeCase.historyData[0].symptomScore - 2); 
+        const firstPoint = activeCase.historyData[0];
+        if (firstPoint) {
+          setCurrentSymptomScore(firstPoint.symptomScore - 2);
+        }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -84,7 +87,7 @@ const Simulation: React.FC = () => {
       }
       return { status: 'success', text: activeCase.feedback.success, issues: [] };
     } else {
-        let issues = [];
+        const issues: string[] = [];
         if (!isProductCorrect) issues.push(language === 'de' ? `Produkttyp-Fehler: ${selectedProduct}` : `Product Type Mismatch: ${selectedProduct}`);
         if (!isRouteCorrect) issues.push(language === 'de' ? `Routen-Fehler: ${selectedRoute}` : `Route Mismatch: ${selectedRoute}`);
         if (!isDoseSafe) issues.push(language === 'de' ? `Sicherheitswarnung: Dosis ${dose}mg zu hoch.` : `Safety Alert: Starting dose of ${dose}mg exceeds recommended 'Start Low' guidelines.`);

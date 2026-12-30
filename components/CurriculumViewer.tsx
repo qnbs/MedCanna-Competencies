@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { getCurriculumData } from '../data/curriculumData';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ChevronDown, ChevronRight, Book, Search, X, ArrowLeft, Menu, Target, Lightbulb, FlaskConical, BookOpen, BadgeCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, Book, Search, X, ArrowLeft, Target, Lightbulb, FlaskConical, BookOpen, BadgeCheck } from 'lucide-react';
 import { CompetencyDomain } from '../types';
 
 interface CurriculumViewerProps {
@@ -74,8 +74,9 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
 
   // Auto-expand if searching
   useEffect(() => {
-    if (searchTerm.trim() && filteredCompetencies.length > 0) {
-        setActiveDomainId(filteredCompetencies[0].id);
+    const firstDomain = filteredCompetencies[0];
+    if (searchTerm.trim() && firstDomain) {
+        setActiveDomainId(firstDomain.id);
         const newExpanded: Record<string, boolean> = {};
         filteredCompetencies.forEach(d => {
             d.points.forEach(p => {
@@ -221,12 +222,8 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
                     const hasSubPoints = point.subPoints && point.subPoints.length > 0;
                     const isExpanded = expandedPoints[uniqueId];
 
-                    return (
-                        <div key={uniqueId} className="bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
-                        <div 
-                            className={`p-4 flex items-start gap-3 select-none ${hasSubPoints ? 'cursor-pointer active:bg-slate-50' : ''}`}
-                            onClick={() => hasSubPoints && togglePoint(uniqueId)}
-                        >
+                    const pointContent = (
+                        <>
                             <div className="flex-shrink-0 w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm border border-emerald-100 mt-0.5">
                             {point.letter}
                             </div>
@@ -243,7 +240,25 @@ const CurriculumViewer: React.FC<CurriculumViewerProps> = ({ initialDomainId }) 
                                 {isExpanded ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                             </div>
                             )}
-                        </div>
+                        </>
+                    );
+
+                    return (
+                        <div key={uniqueId} className="bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200">
+                        {hasSubPoints ? (
+                          <button
+                            type="button"
+                            aria-expanded={!!isExpanded}
+                            className="w-full text-left p-4 flex items-start gap-3 select-none cursor-pointer active:bg-slate-50"
+                            onClick={() => togglePoint(uniqueId)}
+                          >
+                            {pointContent}
+                          </button>
+                        ) : (
+                          <div className="p-4 flex items-start gap-3 select-none">
+                            {pointContent}
+                          </div>
+                        )}
                         
                         {/* Subpoints Accordion */}
                         {hasSubPoints && isExpanded && (
