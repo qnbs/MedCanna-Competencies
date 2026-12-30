@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Updated toolchain and runtime dependencies (Vite 8.4, `@vitejs/plugin-react` 6.4, React 19.3, Recharts 3.11, Lucide React 1.96, `@google/genai` 1.52, TypeScript 5.9)
 - Formatted codebase with Prettier and enforced `npm run format:check` in CI and Pages deployment workflows
 - `LanguageContext` now syncs across browser tabs via `StorageEvent` listener
 - Settings `keySaveStatus` type extended to include `'invalid'` state with amber UI feedback
