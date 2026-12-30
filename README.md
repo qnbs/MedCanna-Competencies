@@ -1,4 +1,3 @@
-
 # MedCanna Competencies Guide / MedCanna Kompetenzleitfaden
 
 > **Disclaimer / Haftungsausschluss**
@@ -16,26 +15,27 @@
 
 ## Overview / Überblick
 
-The **MedCanna Competencies Guide** is an interactive, educational web application designed to help healthcare professionals, students, and researchers master the medical cannabis competencies outlined in the 2025 consensus statement by **Zolotov Y et al.** published in *JAMA Network Open*.
+The **MedCanna Competencies Guide** is an interactive, educational web application designed to help healthcare professionals, students, and researchers master the medical cannabis competencies outlined in the 2025 consensus statement by **Zolotov Y et al.** published in _JAMA Network Open_.
 
 Der **MedCanna Kompetenzleitfaden** ist eine interaktive Webanwendung, die medizinisches Fachpersonal bei der Beherrschung der Kompetenzen für medizinisches Cannabis unterstützt.
 
 ### Features / Funktionen
 
-| Feature | Description |
-|---|---|
-| **Curriculum Explorer** | Navigate through all 6 core competency domains and 26 subcompetencies |
-| **Clinical Simulator** | Longitudinal patient cases (EHR style) for dosing, product selection, monitoring |
-| **Plant Pharmacology Guide** | Cannabinoids, terpenes, flavonoids reference with entourage effect data |
-| **AI Tutor** | Google Gemini-powered assistant grounded in the consensus statement |
-| **Quiz Mode** | Domain-specific MCQs with detailed explanations |
-| **Multi-Language** | Full EN/DE localization |
+| Feature                      | Description                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| **Curriculum Explorer**      | Navigate through all 6 core competency domains and 26 subcompetencies            |
+| **Clinical Simulator**       | Longitudinal patient cases (EHR style) for dosing, product selection, monitoring |
+| **Plant Pharmacology Guide** | Cannabinoids, terpenes, flavonoids reference with entourage effect data          |
+| **AI Tutor**                 | Google Gemini-powered assistant grounded in the consensus statement              |
+| **Quiz Mode**                | Domain-specific MCQs with detailed explanations                                  |
+| **Multi-Language**           | Full EN/DE localization                                                          |
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js (LTS recommended)
 - npm
 
@@ -64,7 +64,7 @@ npm run preview
 The AI Tutor requires a **Google Gemini API key**. For security, keys are **never** embedded in the build — they are entered at runtime and stored encrypted in your browser's IndexedDB.
 
 1. Visit [Google AI Studio](https://aistudio.google.com/apikey) and create an API key
-2. *(Recommended)* Restrict the key to `*.github.io` in the API key settings
+2. _(Recommended)_ Restrict the key to `*.github.io` in the API key settings
 3. Open the app → **Settings** → **Gemini API Key** section
 4. Paste your key and click **Save**
 
@@ -91,12 +91,12 @@ Go to **Actions → Deploy to GitHub Pages → Run workflow**.
 
 ## Troubleshooting
 
-| Problem | Solution |
-|---|---|
-| **Blank page after deploy** | Check that `base` in `vite.config.ts` matches your repo name (`/MedCanna-Competencies/`) |
-| **Assets not loading (404)** | Ensure GitHub Pages source is set to "GitHub Actions", not "Deploy from branch" |
-| **AI Tutor says "key missing"** | Open Settings and enter your Gemini API key |
-| **SPA routes return 404** | The `public/404.html` handles this — ensure it's in the build output |
+| Problem                         | Solution                                                                                 |
+| ------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Blank page after deploy**     | Check that `base` in `vite.config.ts` matches your repo name (`/MedCanna-Competencies/`) |
+| **Assets not loading (404)**    | Ensure GitHub Pages source is set to "GitHub Actions", not "Deploy from branch"          |
+| **AI Tutor says "key missing"** | Open Settings and enter your Gemini API key                                              |
+| **SPA routes return 404**       | The `public/404.html` handles this — ensure it's in the build output                     |
 
 ---
 

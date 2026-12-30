@@ -16,7 +16,8 @@ function makeCacheStorage(initial = {}) {
   const mk = () => ({
     entries: new Map(),
     async addAll(urls) {
-      for (const u of urls) this.entries.set(new URL(u, ORIGIN).href, new Response('precached ' + u));
+      for (const u of urls)
+        this.entries.set(new URL(u, ORIGIN).href, new Response('precached ' + u));
     },
     async put(req, res) {
       this.entries.set(new URL(norm(req), ORIGIN).href, res);
@@ -64,7 +65,15 @@ function boot({ caches, fetchImpl }) {
     Object.defineProperty(res, 'type', { value: 'basic' });
     return res;
   };
-  const ctx = vm.createContext({ self, caches, fetch: fetchBasic, URL, Response, Request, Promise });
+  const ctx = vm.createContext({
+    self,
+    caches,
+    fetch: fetchBasic,
+    URL,
+    Response,
+    Request,
+    Promise,
+  });
   vm.runInContext(SW_SOURCE, ctx);
   const waits = [];
   const lifecycle = async (type) => {
@@ -75,7 +84,11 @@ function boot({ caches, fetchImpl }) {
   const fetchEvent = async (url, { mode = 'cors', method = 'GET' } = {}) => {
     let responded;
     const req = { url, method, mode };
-    handlers.fetch({ request: req, respondWith: (p) => (responded = p), waitUntil: (p) => waits.push(p) });
+    handlers.fetch({
+      request: req,
+      respondWith: (p) => (responded = p),
+      waitUntil: (p) => waits.push(p),
+    });
     if (!responded) return { passedThrough: true };
     const res = await responded;
     await Promise.all(waits.splice(0));
@@ -84,10 +97,12 @@ function boot({ caches, fetchImpl }) {
   return { lifecycle, fetchEvent };
 }
 
-const online = (body = 'net', init = {}) => async () => {
-  const r = new Response(body, init);
-  return r;
-};
+const online =
+  (body = 'net', init = {}) =>
+  async () => {
+    const r = new Response(body, init);
+    return r;
+  };
 const offline = async () => {
   throw new TypeError('offline');
 };
@@ -102,11 +117,14 @@ test('activate deletes only obsolete medcanna-* caches, never foreign caches', a
   const sw = boot({ caches, fetchImpl: online() });
   await sw.lifecycle('activate');
   const keys = await caches.keys();
-  assert.deepEqual(keys.sort(), ['medcanna-v2', 'other-app-v1', 'workbox-precache-v2-https://qnbs.github.io/other/'].sort());
+  assert.deepEqual(
+    keys.sort(),
+    ['medcanna-v2', 'other-app-v1', 'workbox-precache-v2-https://qnbs.github.io/other/'].sort()
+  );
 });
 
 test('multi-version update: v1 -> v2 keeps foreign caches and current cache', async () => {
-  const caches = makeCacheStorage({ 'medcanna-v0': [], 'medcanna-v1': [], 'foreign': [] });
+  const caches = makeCacheStorage({ 'medcanna-v0': [], 'medcanna-v1': [], foreign: [] });
   const sw = boot({ caches, fetchImpl: online() });
   await sw.lifecycle('install');
   await sw.lifecycle('activate');
@@ -115,10 +133,16 @@ test('multi-version update: v1 -> v2 keeps foreign caches and current cache', as
 
 test('fetch ignores cross-origin, non-GET and out-of-scope paths', async () => {
   const sw = boot({ caches: makeCacheStorage(), fetchImpl: online() });
-  assert.equal((await sw.fetchEvent('https://generativelanguage.googleapis.com/v1beta/models')).passedThrough, true);
+  assert.equal(
+    (await sw.fetchEvent('https://generativelanguage.googleapis.com/v1beta/models')).passedThrough,
+    true
+  );
   assert.equal((await sw.fetchEvent(BASE + 'x', { method: 'POST' })).passedThrough, true);
   assert.equal((await sw.fetchEvent(ORIGIN + '/other-app/app.js')).passedThrough, true);
-  assert.equal((await sw.fetchEvent(ORIGIN + '/MedCanna-Competencies-evil/a.js')).passedThrough, true);
+  assert.equal(
+    (await sw.fetchEvent(ORIGIN + '/MedCanna-Competencies-evil/a.js')).passedThrough,
+    true
+  );
   assert.equal((await sw.fetchEvent(BASE + 'sw.js')).passedThrough, true);
 });
 
@@ -153,7 +177,10 @@ test('offline: cached asset served; missing asset fails instead of HTML fallback
 test('offline navigation falls back to cached app shell only', async () => {
   const caches = makeCacheStorage();
   let up = true;
-  const sw = boot({ caches, fetchImpl: async () => (up ? new Response('<html>shell</html>', HTML) : offline()) });
+  const sw = boot({
+    caches,
+    fetchImpl: async () => (up ? new Response('<html>shell</html>', HTML) : offline()),
+  });
   await sw.lifecycle('install');
   await sw.fetchEvent(BASE, { mode: 'navigate' });
   up = false;
@@ -181,7 +208,11 @@ test('a non-HTML navigation (manifest.json) never replaces the app shell', async
   const sw = boot({
     caches,
     fetchImpl: async () =>
-      up ? (json ? new Response('{}', { headers: { 'Content-Type': 'application/json' } }) : new Response('<html>shell</html>', HTML)) : offline(),
+      up
+        ? json
+          ? new Response('{}', { headers: { 'Content-Type': 'application/json' } })
+          : new Response('<html>shell</html>', HTML)
+        : offline(),
   });
   await sw.fetchEvent(BASE, { mode: 'navigate' });
   json = true;

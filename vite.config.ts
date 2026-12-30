@@ -14,7 +14,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),
-    }
+    },
   },
   build: {
     target: 'es2022',
@@ -26,8 +26,8 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom'],
           charts: ['recharts'],
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 });

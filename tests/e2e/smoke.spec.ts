@@ -8,7 +8,9 @@ test.describe('MedCanna smoke checks', () => {
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
     await page.goto('./');
-    await expect(page.getByRole('heading', { name: 'Competency Framework Overview' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Competency Framework Overview' })
+    ).toBeVisible();
     await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
 
     await page.getByRole('button', { name: 'Settings' }).first().click();

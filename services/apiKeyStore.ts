@@ -51,7 +51,7 @@ export async function loadApiKey(): Promise<string | null> {
   return new Promise((resolve, reject) => {
     req.onsuccess = () => {
       const val = req.result as string | undefined;
-      resolve(val ? xorObfuscate(val) : null);   // XOR is symmetric
+      resolve(val ? xorObfuscate(val) : null); // XOR is symmetric
     };
     req.onerror = () => reject(req.error);
   });

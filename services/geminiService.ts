@@ -1,5 +1,4 @@
-
-import { GoogleGenAI, GenerateContentResponse } from "@google/genai";
+import { GoogleGenAI, GenerateContentResponse } from '@google/genai';
 import { getCurriculumData } from '../data/curriculumData';
 import { loadApiKey } from './apiKeyStore';
 
@@ -36,11 +35,11 @@ export const generateTutorResponse = async (
   language: 'en' | 'de' = 'en'
 ): Promise<string> => {
   const client = await getClient();
-  
+
   if (!client) {
-    return language === 'de' 
-      ? "API-Schlüssel fehlt. Bitte geben Sie Ihren Gemini API-Schlüssel in den Einstellungen ein."
-      : "API Key is missing. Please enter your Gemini API Key in Settings.";
+    return language === 'de'
+      ? 'API-Schlüssel fehlt. Bitte geben Sie Ihren Gemini API-Schlüssel in den Einstellungen ein.'
+      : 'API Key is missing. Please enter your Gemini API Key in Settings.';
   }
 
   const { competencies } = getCurriculumData(language);
@@ -67,9 +66,9 @@ The 6 Core Competency Domains are:
 ${JSON.stringify(competencies, null, 2)}
 
 # LANGUAGE
-Current Language: ${language === 'de' ? "GERMAN (Deutsch)" : "ENGLISH"}.
-You MUST respond in ${language === 'de' ? "German" : "English"}.
-${language === 'de' ? "Use precise German medical terminology (e.g., 'Endocannabinoid-System', 'Fahreignung', 'MedCanG', 'Cytochrom P450')." : ""}
+Current Language: ${language === 'de' ? 'GERMAN (Deutsch)' : 'ENGLISH'}.
+You MUST respond in ${language === 'de' ? 'German' : 'English'}.
+${language === 'de' ? "Use precise German medical terminology (e.g., 'Endocannabinoid-System', 'Fahreignung', 'MedCanG', 'Cytochrom P450')." : ''}
 
 # CITATION REQUIREMENTS (MANDATORY)
 1. EVERY factual claim, mechanism, risk, or benefit MUST include an inline citation in Vancouver or APA format.
@@ -94,19 +93,25 @@ ${language === 'de' ? "Use precise German medical terminology (e.g., 'Endocannab
 - If you detect that your knowledge is insufficient to answer accurately, say so rather than guessing.
 
 # GERMAN/EU REGULATORY CONTEXT
-${language === 'de' ? `
+${
+  language === 'de'
+    ? `
 - MedCanG (Medizinal-Cannabisgesetz, April 2024): Jeder Arzt darf Cannabis verschreiben (kein Facharzt nötig). Cannabis ist kein Betäubungsmittel mehr (kein BtM-Rezept). Abgabe über Apotheke. GKV-Kostenübernahme erfordert Krankenkassen-Genehmigung.
 - CanG (Cannabisgesetz, April 2024): Besitz bis 25g in der Öffentlichkeit, 50g privat. Eigenanbau bis 3 Pflanzen. Anbauvereinigungen (Cannabis Social Clubs).
 - Fahreignung: Patienten mit ärztlichem Cannabis-Rezept sind nicht automatisch fahruntauglich (§ 24a StVG). THC-Grenzwert 3,5 ng/ml Blutserum für nicht-medizinische Konsumenten. Ärztliche Dokumentation der Fahrtauglichkeit empfohlen.
 - Schengen-Bescheinigung (Art. 75) für Reisen mit medizinischem Cannabis in EU-Staaten (max. 30 Tage).
-` : `
+`
+    : `
 - German MedCanG (April 2024): Any physician can prescribe medical cannabis (no specialist required). Cannabis is no longer a narcotic. Dispensed via pharmacies. Insurance coverage requires prior approval.
 - US: Federal Schedule I vs. state-level medical/recreational programs. FDA-approved: dronabinol, nabilone, Epidiolex.
-`}
+`
+}
 `;
 
   try {
-    const formattedHistory = history.map(h => `${h.role === 'user' ? 'User' : 'Model'}: ${h.text}`).join('\n');
+    const formattedHistory = history
+      .map((h) => `${h.role === 'user' ? 'User' : 'Model'}: ${h.text}`)
+      .join('\n');
     // Wrap user message in delimiters to mitigate prompt injection
     const prompt = `${SYSTEM_CONTEXT}
 
@@ -127,9 +132,16 @@ Answer:`;
       contents: prompt,
     });
 
-    return response.text || (language === 'de' ? "Ich konnte keine Antwort basierend auf dem Lehrplan generieren." : "I apologize, I could not generate a response based on the curriculum.");
+    return (
+      response.text ||
+      (language === 'de'
+        ? 'Ich konnte keine Antwort basierend auf dem Lehrplan generieren.'
+        : 'I apologize, I could not generate a response based on the curriculum.')
+    );
   } catch (error) {
-    console.error("Gemini API Error:", error);
-    return language === 'de' ? "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut." : "I encountered an error while consulting the curriculum. Please try again.";
+    console.error('Gemini API Error:', error);
+    return language === 'de'
+      ? 'Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.'
+      : 'I encountered an error while consulting the curriculum. Please try again.';
   }
 };
