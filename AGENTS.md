@@ -29,15 +29,15 @@ MedCanna Competencies Guide is an interactive bilingual (EN/DE) educational web 
 ## Commands
 
 ```bash
-npm ci                         # clean install
-npm run dev                    # local Vite dev server (port 3000)
-npm run lint                   # ESLint (TypeScript, React Hooks, jsx-a11y)
-npm run format:check           # Prettier formatting check
-npm run typecheck              # TypeScript strict check (noUncheckedIndexedAccess)
-npm test                       # Node SW tests + Vitest unit/component tests
-npm run test:e2e               # Playwright browser checks (360px & 1280px, EN & DE)
-npm run build                  # production build to dist/
-npm audit --audit-level=high   # dependency vulnerability check
+pnpm install --frozen-lockfile  # clean install
+pnpm run dev                    # local Vite dev server (port 3000)
+pnpm run lint                   # ESLint (TypeScript, React Hooks, jsx-a11y)
+pnpm run format:check           # Prettier formatting check
+pnpm run typecheck              # TypeScript strict check (noUncheckedIndexedAccess)
+pnpm test                       # Node SW tests + Vitest unit/component tests
+pnpm run test:e2e               # Playwright browser checks (360px & 1280px, EN & DE)
+pnpm run build                  # production build to dist/
+pnpm audit --audit-level=high   # dependency vulnerability check
 ```
 
 ## Security & Shared-Origin Isolation
