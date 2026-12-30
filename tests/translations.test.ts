@@ -20,7 +20,12 @@ function flattenKeys(obj: Record<string, unknown>, prefix = ''): string[] {
 function collectSourceFiles(dir: string): string[] {
   const files: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === '.git' || entry.name === 'tests') {
+    if (
+      entry.name === 'node_modules' ||
+      entry.name === 'dist' ||
+      entry.name === '.git' ||
+      entry.name === 'tests'
+    ) {
       continue;
     }
     const full = path.join(dir, entry.name);

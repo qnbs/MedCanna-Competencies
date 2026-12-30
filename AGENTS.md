@@ -4,7 +4,7 @@ Single source of truth for contributors and coding agents working in `qnbs/MedCa
 
 ## Purpose & Scope
 
-MedCanna Competencies Guide is an interactive bilingual (EN/DE) educational web app based on the 2025 consensus statement by Zolotov et al. (*JAMA Netw Open*. 2025;8(10):e2535049; doi:10.1001/jamanetworkopen.2025.35049).
+MedCanna Competencies Guide is an interactive bilingual (EN/DE) educational web app based on the 2025 consensus statement by Zolotov et al. (_JAMA Netw Open_. 2025;8(10):e2535049; doi:10.1001/jamanetworkopen.2025.35049).
 
 - **Educational only**: The app teaches medical cannabis competencies; it does **not** give medical advice, patient-specific dosing recommendations, or certificates.
 - **Language**: All code, commits, PRs, issues, and documentation on GitHub are in English. All user-facing app text must be updated in both English (`en`) and German (`de`) together.

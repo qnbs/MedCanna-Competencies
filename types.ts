@@ -1,4 +1,3 @@
-
 export interface SubPoint {
   label: string; // e.g., "i", "ii"
   text: string;
@@ -25,7 +24,16 @@ export interface CompetencyDomain {
   keyTakeaways?: string[];
 }
 
-export type ViewState = 'dashboard' | 'curriculum' | 'tutor' | 'quiz' | 'simulation' | 'pharmacology' | 'about' | 'settings' | 'help';
+export type ViewState =
+  | 'dashboard'
+  | 'curriculum'
+  | 'tutor'
+  | 'quiz'
+  | 'simulation'
+  | 'pharmacology'
+  | 'about'
+  | 'settings'
+  | 'help';
 
 export interface ChatMessage {
   role: 'user' | 'model';
@@ -60,7 +68,8 @@ export interface PlantCompound {
 // --- New Types for Clinical Simulator ---
 
 export type ProductType = 'THC-Dominant' | 'CBD-Dominant' | 'Balanced 1:1' | 'CBD-Isolate';
-export type RouteOfAdmin = 'Inhalation (Vaporized)' | 'Oral (Edible/Capsule)' | 'Sublingual (Tincture)' | 'Topical';
+export type RouteOfAdmin =
+  'Inhalation (Vaporized)' | 'Oral (Edible/Capsule)' | 'Sublingual (Tincture)' | 'Topical';
 
 export interface FollowUpOption {
   label: string;

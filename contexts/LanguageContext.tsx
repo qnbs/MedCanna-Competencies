@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { UI_TRANSLATIONS } from '../data/translations';
 
@@ -18,7 +17,9 @@ function getStoredLanguage(): Language {
   try {
     const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (stored === 'en' || stored === 'de') return stored;
-  } catch { /* localStorage unavailable */ }
+  } catch {
+    /* localStorage unavailable */
+  }
   return 'en';
 }
 
@@ -29,7 +30,9 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     setLanguageState(lang);
     try {
       localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
-    } catch { /* localStorage unavailable */ }
+    } catch {
+      /* localStorage unavailable */
+    }
   };
 
   // Sync if localStorage was changed in another tab
@@ -46,7 +49,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const t = (path: string): string => {
     const keys = path.split('.');
     let current: unknown = UI_TRANSLATIONS[language];
-    
+
     for (const key of keys) {
       if (current == null || typeof current !== 'object' || !(key in current)) {
         console.warn(`Translation missing for key: ${path} in language: ${language}`);
@@ -54,7 +57,7 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
       }
       current = (current as Record<string, unknown>)[key];
     }
-    
+
     return typeof current === 'string' ? current : path;
   };
 

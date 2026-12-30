@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { getCurriculumData } from '../data/curriculumData';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -7,7 +6,7 @@ import { CheckCircle, XCircle, RefreshCw, Award, ChevronRight } from 'lucide-rea
 const Quiz: React.FC = () => {
   const { language } = useLanguage();
   const { quiz } = getCurriculumData(language);
-  
+
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
@@ -36,7 +35,7 @@ const Quiz: React.FC = () => {
 
   const handleCheck = () => {
     if (selectedOption === null) return;
-    
+
     if (selectedOption === question.correctIndex) {
       setScore(score + 1);
     }
@@ -69,17 +68,18 @@ const Quiz: React.FC = () => {
         </div>
         <h2 className="text-3xl font-bold text-slate-800 mb-2">Quiz Complete!</h2>
         <p className="text-slate-600 mb-8">
-          You scored <span className="font-bold text-emerald-600 text-xl">{score}</span> out of <span className="font-bold text-slate-800 text-xl">{quiz.length}</span>
+          You scored <span className="font-bold text-emerald-600 text-xl">{score}</span> out of{' '}
+          <span className="font-bold text-slate-800 text-xl">{quiz.length}</span>
         </p>
-        
+
         <div className="w-full bg-slate-100 rounded-full h-4 mb-8 overflow-hidden">
-          <div 
-            className="bg-emerald-500 h-full transition-all duration-1000" 
+          <div
+            className="bg-emerald-500 h-full transition-all duration-1000"
             style={{ width: `${(score / quiz.length) * 100}%` }}
           ></div>
         </div>
 
-        <button 
+        <button
           onClick={resetQuiz}
           className="inline-flex items-center px-6 py-3 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors font-semibold"
         >
@@ -94,8 +94,8 @@ const Quiz: React.FC = () => {
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         {/* Progress Bar */}
         <div className="bg-slate-100 h-2 w-full">
-          <div 
-            className="bg-emerald-500 h-full transition-all duration-300" 
+          <div
+            className="bg-emerald-500 h-full transition-all duration-300"
             style={{ width: `${((currentQuestionIndex + 1) / quiz.length) * 100}%` }}
           ></div>
         </div>
@@ -116,21 +116,23 @@ const Quiz: React.FC = () => {
 
           <div className="space-y-3 mb-8">
             {question.options.map((option, idx) => {
-              let btnClass = "w-full text-left p-4 rounded-lg border-2 transition-all duration-200 flex items-center justify-between ";
-              
+              let btnClass =
+                'w-full text-left p-4 rounded-lg border-2 transition-all duration-200 flex items-center justify-between ';
+
               if (showExplanation) {
                 if (idx === question.correctIndex) {
-                  btnClass += "border-emerald-500 bg-emerald-50 text-emerald-800";
+                  btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-800';
                 } else if (idx === selectedOption) {
-                  btnClass += "border-red-400 bg-red-50 text-red-800";
+                  btnClass += 'border-red-400 bg-red-50 text-red-800';
                 } else {
-                  btnClass += "border-slate-100 text-slate-400 opacity-60";
+                  btnClass += 'border-slate-100 text-slate-400 opacity-60';
                 }
               } else {
                 if (idx === selectedOption) {
-                  btnClass += "border-emerald-500 bg-emerald-50 text-emerald-900 shadow-md";
+                  btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-900 shadow-md';
                 } else {
-                  btnClass += "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700";
+                  btnClass +=
+                    'border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700';
                 }
               }
 
@@ -142,8 +144,12 @@ const Quiz: React.FC = () => {
                   disabled={showExplanation}
                 >
                   <span className="font-medium">{option}</span>
-                  {showExplanation && idx === question.correctIndex && <CheckCircle className="text-emerald-500" size={20} />}
-                  {showExplanation && idx === selectedOption && idx !== question.correctIndex && <XCircle className="text-red-500" size={20} />}
+                  {showExplanation && idx === question.correctIndex && (
+                    <CheckCircle className="text-emerald-500" size={20} />
+                  )}
+                  {showExplanation && idx === selectedOption && idx !== question.correctIndex && (
+                    <XCircle className="text-red-500" size={20} />
+                  )}
                 </button>
               );
             })}
@@ -170,7 +176,8 @@ const Quiz: React.FC = () => {
                 onClick={handleNext}
                 className="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2 rounded-lg font-semibold transition-colors flex items-center"
               >
-                {currentQuestionIndex === quiz.length - 1 ? 'Finish Quiz' : 'Next Question'} <ChevronRight size={18} className="ml-1" />
+                {currentQuestionIndex === quiz.length - 1 ? 'Finish Quiz' : 'Next Question'}{' '}
+                <ChevronRight size={18} className="ml-1" />
               </button>
             )}
           </div>
